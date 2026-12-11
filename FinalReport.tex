@@ -1,0 +1,233 @@
+% Application Project Final Report Template
+% Replace bracketed prompts and remove instructional comments before submission.
+\documentclass[11pt]{article}
+
+% ---------- Packages ----------
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{amsmath,amssymb}
+\usepackage{siunitx}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage{fancyhdr}
+
+% ---------- Report details: fill these in ----------
+\newcommand{\reporttitle}{Numerical Methods for Approximating Eigenvalues of a Tensegrity Structure}
+\newcommand{\authorname}{Bond Headlee}
+\newcommand{\coursename}{MATH 510}
+\newcommand{\instructorname}{Dr. Kevin Miller}
+\newcommand{\submissiondate}{11 December 2026}
+\newcommand{\institution}{Brigham Young University}
+
+% ---------- Formatting ----------
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!50!black,
+  citecolor=blue!50!black,
+  urlcolor=blue!50!black,
+  pdftitle={\reporttitle},
+  pdfauthor={\authorname}
+}
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\coursename}
+\rhead{\authorname}
+\cfoot{\thepage}
+\setlength{\headheight}{14pt}
+\setlength{\parskip}{0.45em}
+\setlength{\parindent}{0pt}
+\sisetup{per-mode=symbol}
+
+\lstset{
+  basicstyle=\ttfamily\small,
+  breaklines=true,
+  frame=single,
+  numbers=left,
+  numberstyle=\tiny\color{gray},
+  captionpos=b
+}
+
+\begin{document}
+
+% ---------- Title page ----------
+\begin{titlepage}
+  \centering
+  \vspace*{1.2in}
+  {\Large \institution\par}
+  \vspace{0.8in}
+  {\huge\bfseries \reporttitle\par}
+  \vspace{0.5in}
+  {\Large Final Report\par}
+  \vfill
+  \begin{tabular}{rl}
+    Author: & \authorname \\
+    Course: & \coursename \\
+    Instructor: & \instructorname \\
+    Date: & \submissiondate
+  \end{tabular}
+  \vspace*{0.8in}
+\end{titlepage}
+
+\tableofcontents
+\newpage
+
+% ---------- Abstract ----------
+\begin{abstract}
+% In about 150--250 words, state the application problem, why it matters,
+% what you built/analyzed, the method, the main result, and the main conclusion.
+[Write the abstract here.]
+\end{abstract}
+
+\section{Introduction}
+\subsection{Motivation and application context}
+% Describe the real or practical setting and why the problem is worth solving.
+Tensegrity structures are a class of structures that maintain their shape and stability through a combination of tension and compression elements. These structures are widely used in architecture, engineering, and robotics due to their lightweight nature and ability to distribute loads efficiently. Each tensegrity structure has a unique stiffness matrix determined by geometry and mechanical properties.Understanding the eigenvalues of the stiffness matrix is crucial for analyzing their stability and dynamic behavior. This project aims to explore numerical methods for approximating the eigenvalues of the stiffness matrix of a six-bar tensegrity ball.
+
+More important than the value of the eigenvalues is the multiplicities of the eigenvalues. Each eigenvalue corresponds to a mode of vibration or deformation of the structure, and the multiplicity indicates how many independent modes share the same frequency. In tensegrity structures, certain eigenvalues may have higher multiplicities due to symmetries in the geometry or specific arrangements of tension and compression elements. Understanding these multiplicities is essential for predicting the behavior of the structure under various loading conditions and for designing structures with desired dynamic properties.
+
+\subsection{Project objective}
+% State what the project set out to accomplish. Make the objective specific.
+Using a six-bar tensegrity ball as a case study, this project aims to develop and implement numerical methods for approximating the eigenvalues and their multiplicities of the stiffness matrix. Specifically, the project will focus on deriving the stiffness matrix from the physical model, implement a Lanczos and Block Lanczos algorithm to compute the eigenvalues, and compare the results with theoretical expectations. 
+
+\subsection{Scope and report organization}
+% Define what is and is not included, then briefly map the remaining sections.
+\begin{itemize}
+  \item The project focuses on a six-bar tensegrity ball, and the methods developed may not directly apply to other tensegrity structures without modification.
+  \item Only the eigenvalues and their multiplicities of the stiffness matrix are considered; other properties such as eigenvectors or dynamic response are outside the scope of this report.
+\end{itemize}
+
+\section{Background and Requirements}
+\subsection{Relevant theory and prior work}
+% Introduce only the theory and prior work needed to understand your decisions.
+Eigenvalues of the stiffness matrix of a tensegrity structure correspond to the modes of vibration or deformation of the structure. For a 3-dimensional tensegrity structure, it is expected to have 6 zero eigenvalues, corresponding to the 6 rigid body motions (3 translations and 3 rotations). The remaining eigenvalues are positive, indicating stable modes of vibration. The multiplicities of the eigenvalues can provide insight into the symmetries and redundancies in the structure.
+
+Numerical methods for approximating eigenvalues include the Lanczos algorithm and the Block Lanczos algorithm. The Lanczos algorithm is an iterative method that constructs a sequence of orthogonal vectors to approximate the eigenvalues of a large sparse matrix. The Block Lanczos algorithm extends this approach by working with blocks of vectors, which can improve convergence and handle multiple eigenvalues more effectively. However, both of these methods can introduce multiplicities that are not present in the original matrix, especially when the matrix has closely spaced or repeated eigenvalues. These values are known as "ghost" eigenvalues.
+
+\section{Methods and Project Design}
+\subsection{Overall approach}
+% Explain the plan and the reason this approach fits the application.
+Generate the matrices that define a 6 bar tensegrity ball, then use the Lanczos and Block Lanczos algorithms to approximate the eigenvalues of the stiffness matrix. Compare the results with theoretical expectations and analyze the multiplicities of the eigenvalues.
+
+\subsection{System, model, or solution design}
+% Describe components, architecture, governing equations, algorithms,
+% experimental setup, or design choices as appropriate to your project.
+The Lanczos iteration is a version of the Arnoldi iteration that is used to find the eigenvalues of a symmetric matrix. The algorithm constructs a sequence of orthogonal vectors that span a Krylov subspace, which is then used to approximate the eigenvalues of the original matrix. The Block Lanczos algorithm extends this approach by working with blocks of vectors, which can improve convergence and handle multiple eigenvalues more effectively.
+
+% Lanczos iteration
+\begin{equation}
+  [\Beta_0 = 0, q_0 = 0, b = \text{arbitrary}, q_1 = b/\|b\|]\label{eq:Lanczos}
+\end{equation}
+
+# Block Lanczos iteration
+\begin{equation}
+  []\label{eq:Block_Lanczos}
+\end{equation}
+
+\subsection{Materials, data, and tools}
+% Identify materials, equipment, software, datasets, and relevant settings.
+[Document the resources and tools used so the work can be reproduced.]
+
+\subsection{Procedure}
+% Give the steps in enough detail that another student could follow them.
+\begin{enumerate}[label=\arabic*.]
+  \item [Step 1]
+  \item [Step 2]
+  \item [Step 3]
+\end{enumerate}
+
+\subsection{Evaluation plan}
+% Explain how you measured success and why the chosen metrics are appropriate.
+[Define the tests, comparisons, metrics, or acceptance criteria.]
+
+\section{Implementation}
+% Explain how the proposed method/design was actually carried out.
+[Describe fabrication, coding, analysis, integration, troubleshooting, and
+important changes made during implementation.]
+
+% Optional code example. Delete this block if it does not apply.
+\begin{lstlisting}[caption={Example code listing},label={lst:example}]
+[Insert a short code excerpt only if it helps explain the implementation.]
+\end{lstlisting}
+
+\section{Results}
+% Present findings clearly before interpreting them. Include units, uncertainty,
+% sample sizes, and relevant conditions where applicable.
+
+\subsection{Primary results}
+[Report the main results and refer to the figures/tables below.]
+
+\begin{table}[H]
+  \centering
+  \caption{Example results table. Replace columns and values as needed.}
+  \label{tab:results}
+  \begin{tabular}{l S[table-format=2.2] S[table-format=2.2]}
+    \toprule
+    {Case or condition} & {Metric 1} & {Metric 2} \\
+    \midrule
+    Case A & 0.00 & 0.00 \\
+    Case B & 0.00 & 0.00 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+% Put image files in the same folder as this .tex file, or update the path.
+\begin{figure}[H]
+  \centering
+  \fbox{\parbox[c][1.8in][c]{0.78\linewidth}{\centering [Insert figure, plot, or photograph]}}
+  % To include an image, replace the box above with:
+  % \includegraphics[width=0.78\linewidth]{filename}
+  \caption{[Describe what the figure shows. Include conditions or units as needed.]}
+  \label{fig:main-result}
+\end{figure}
+
+\subsection{Comparison with requirements or baseline}
+[Show which requirements were met, how the solution compares with a baseline,
+ or how it compares with expected/theoretical results.]
+
+\section{Discussion}
+\subsection{Interpretation}
+% Explain what the results mean for the application and project objective.
+[Interpret the findings; do not merely repeat the Results section.]
+
+\subsection{Limitations and sources of uncertainty}
+% Be specific about assumptions, measurement error, sample size, model limits,
+% or implementation constraints.
+[Discuss the main limitations and their likely effects.]
+
+\subsection{Lessons learned and future work}
+[Identify what you learned and the next steps that would improve or extend the project.]
+
+\section{Conclusion}
+% Briefly restate the problem and objective, summarize the main outcome,
+% and state the practical takeaway.
+[Write a concise conclusion tied to the project objective.]
+
+\section*{Acknowledgments}
+[Optional: acknowledge contributions or support. Delete if not needed.]
+
+\begin{thebibliography}{9}
+% Replace these examples with the sources cited in your report.
+\bibitem{source1}
+[Author], ``[Title],'' [Publication or website], [year]. [DOI or URL].
+
+\bibitem{source2}
+[Author], \textit{[Book Title]}, [edition]. [Publisher], [year].
+\end{thebibliography}
+
+\appendix
+\section{Supplementary Material}
+% Optional: detailed derivations, extra plots, drawings, code, raw data summaries,
+% or other material that supports the report but interrupts the main narrative.
+[Add appendix material or remove this section.]
+
+\end{document}
