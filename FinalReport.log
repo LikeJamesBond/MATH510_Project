@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (MiKTeX 26.5) (preloaded format=latex 2026.6.15)  11 DEC 2026 20:56
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (MiKTeX 26.5) (preloaded format=latex 2026.6.15)  11 DEC 2026 21:18
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -499,15 +499,12 @@ File: translations-basic-dictionary-english.trsl (english translation file `tran
 )
 Package translations Info: loading dictionary `translations-basic-dictionary' for `english'. on input line 41.
 Package hyperref Info: Link coloring ON on input line 41.
+ (FinalReport.out) (FinalReport.out)
 \@outlinefile=\write3
 \openout3 = `FinalReport.out'.
 
-
-
-Package hyperref Warning: Rerun to get /PageLabels entry.
-
 LaTeX Font Info:    Trying to load font information for OT1+lmr on input line 46.
-(C:\Users\NickNick\AppData\Local\MiKTeX\tex/latex/lm\ot1lmr.fd
+ (C:\Users\NickNick\AppData\Local\MiKTeX\tex/latex/lm\ot1lmr.fd
 File: ot1lmr.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
 LaTeX Font Info:    Trying to load font information for OML+lmm on input line 46.
@@ -540,40 +537,38 @@ File: umsb.fd 2013/01/14 v3.01 AMS symbols B
 ) (C:\Users\NickNick\AppData\Local\MiKTeX\tex/latex/microtype\mt-msb.cfg
 File: mt-msb.cfg 2005/06/01 v1.0 microtype config. file: AMS symbols (b) (RS)
 )
-
-LaTeX Warning: Citation `book' on page 1 undefined on input line 50.
-
 LaTeX Font Info:    External font `lmex10' loaded for size
 (Font)              <10> on input line 59.
 LaTeX Font Info:    External font `lmex10' loaded for size
 (Font)              <7> on input line 59.
-[1
+ [1
 
 ]
-
-LaTeX Warning: Citation `underwood1975' on page 2 undefined on input line 105.
-
 LaTeX Font Info:    Trying to load font information for T1+lmtt on input line 107.
-(C:\Users\NickNick\AppData\Local\MiKTeX\tex/latex/lm\t1lmtt.fd
+ (C:\Users\NickNick\AppData\Local\MiKTeX\tex/latex/lm\t1lmtt.fd
 File: t1lmtt.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
 Package microtype Info: Loading generic protrusion settings for font family
 (microtype)             `lmtt' (encoding: T1).
 (microtype)             For optimal results, create family-specific settings.
 (microtype)             See the microtype manual for details.
- [2] [3] (FinalReport.bbl [4]) [5])
-! Emergency stop.
-<*> ...6/MATH 510/MATH510_Project/FinalReport.tex"
-                                                  
-*** (job aborted, no legal \end found)
+ [2] [3] (FinalReport.bbl [4]) [5] [6
 
- 
+] (FinalReport.aux)
+ ***********
+LaTeX2e <2026-06-01>
+L3 programming layer <2026-05-26>
+ ***********
+Package rerunfilecheck Info: File `FinalReport.out' has not changed.
+(rerunfilecheck)             Checksum: 171399FF0A6E70580FA0EF96EE9D2AEB;2277.
+ ) 
 Here is how much of TeX's memory you used:
- 17486 strings out of 467510
- 339944 string characters out of 5411695
- 780648 words of memory out of 5000000
- 46520 multiletter control sequences out of 15000+600000
- 707290 words of font info for 96 fonts, out of 8000000 for 9000
+ 17509 strings out of 467510
+ 340477 string characters out of 5411695
+ 783618 words of memory out of 5000000
+ 46538 multiletter control sequences out of 15000+600000
+ 704295 words of font info for 95 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
  74i,15n,80p,1073b,1152s stack positions out of 10000i,1000n,20000p,200000b,200000s
-Output written on FinalReport.dvi (5 pages, 28732 bytes).
+
+Output written on FinalReport.dvi (6 pages, 33852 bytes).

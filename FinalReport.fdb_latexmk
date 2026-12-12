@@ -1,18 +1,18 @@
 # Fdb version 4
-["bibtex FinalReport"] 0 "FinalReport.aux" "FinalReport.bbl" "FinalReport" 0 -1
+["bibtex FinalReport"] 1797049091.29329 "FinalReport.aux" "FinalReport.bbl" "FinalReport" 1797049094.92072 0
   "./ref.bib" 1797028646 905 5cda03196eaf2b93444b6debd69dff00 ""
   "C:/Users/NickNick/AppData/Local/MiKTeX/bibtex/bst/bibtex/plain.bst" 1291864736 20613 bd3fbfa9f64872b81ac57a0dd2ed855f ""
-  "FinalReport.aux" 1797047783 1949 5984e7a2758fb5f9fd198b47c2111e61 "latex"
+  "FinalReport.aux" 1797049092 1973 bd856eed9f681ac46344c31c792452c9 "latex"
   (generated)
   "FinalReport.bbl"
   "FinalReport.blg"
   (rewritten before read)
-["dvips"] 0 "FinalReport.dvi" "FinalReport.ps" "FinalReport" 0 -1
-  "FinalReport.dvi" 1797047783 28732 efd0d1942e271bf7508fdf7c3fdec0d0 "latex"
+["dvips"] 1797049093.71475 "FinalReport.dvi" "FinalReport.ps" "FinalReport" 1797049094.93414 0
+  "FinalReport.dvi" 1797049092 33852 188c0d092002bebb940ac428717dbe07 "latex"
   (generated)
   "FinalReport.ps"
   (rewritten before read)
-["latex"] 1797047782.79302 "c:/Users/NickNick/Documents/Fall 2026/MATH 510/MATH510_Project/FinalReport.tex" "FinalReport.dvi" "FinalReport" 1797047784.9687 2
+["latex"] 1797049091.62817 "c:/Users/NickNick/Documents/Fall 2026/MATH 510/MATH510_Project/FinalReport.tex" "FinalReport.dvi" "FinalReport" 1797049094.92148 0
   "C:/Users/NickNick/AppData/Local/MiKTeX/fonts/tfm/jknappen/ec/ecrm1000.tfm" 993062122 3148 7e594c8240c71e432203f65ab5f95a51 ""
   "C:/Users/NickNick/AppData/Local/MiKTeX/fonts/tfm/public/amsfonts/symbols/msam10.tfm" 1233951854 916 f87d7c45f9c908e672703b83b72241a3 ""
   "C:/Users/NickNick/AppData/Local/MiKTeX/fonts/tfm/public/amsfonts/symbols/msam5.tfm" 1233951854 924 9904cf1d39e9767e7a3622f2a125a565 ""
@@ -20,7 +20,6 @@
   "C:/Users/NickNick/AppData/Local/MiKTeX/fonts/tfm/public/amsfonts/symbols/msbm10.tfm" 1233951854 908 2921f8a10601f252058503cc6570e581 ""
   "C:/Users/NickNick/AppData/Local/MiKTeX/fonts/tfm/public/amsfonts/symbols/msbm5.tfm" 1233951854 940 75ac932a52f80982a9f8ea75d03a34cf ""
   "C:/Users/NickNick/AppData/Local/MiKTeX/fonts/tfm/public/amsfonts/symbols/msbm7.tfm" 1233951854 940 228d6584342e91276bf566bcf9716b83 ""
-  "C:/Users/NickNick/AppData/Local/MiKTeX/fonts/tfm/public/lm/ec-lmbx10.tfm" 1256929440 12076 b54175e02101bea1addf6b2d0197ed12 ""
   "C:/Users/NickNick/AppData/Local/MiKTeX/fonts/tfm/public/lm/ec-lmbx12.tfm" 1256929440 12088 d750ac78274fa7c9f73ba09914c04f8a ""
   "C:/Users/NickNick/AppData/Local/MiKTeX/fonts/tfm/public/lm/ec-lmbx9.tfm" 1256929440 12080 8da3d5e88196e4de175949ad7749b42f ""
   "C:/Users/NickNick/AppData/Local/MiKTeX/fonts/tfm/public/lm/ec-lmr10.tfm" 1256929440 12056 7e13df7fe4cbce21b072ba7c4f4deb6e ""
@@ -131,18 +130,19 @@
   "C:/Users/NickNick/AppData/Local/MiKTeX/tex/latex/translations/translations.sty" 1644048522 44247 2188b95d0ee74e31eca4d316263c58a7 ""
   "C:/Users/NickNick/AppData/Local/MiKTeX/tex/latex/url/url.sty" 1388490452 12796 8edb7d69a20b857904dd0ea757c14ec9 ""
   "C:/Users/NickNick/AppData/Local/MiKTeX/tex/latex/xcolor/xcolor.sty" 1729265222 55384 b454dec21c2d9f45ec0b793f0995b992 ""
-  "FinalReport.aux" 1797047783 1949 5984e7a2758fb5f9fd198b47c2111e61 "latex"
-  "FinalReport.bbl" 1797047266 514 6bccbf8efd42e7178f0cf493eb81f0f5 "bibtex FinalReport"
-  "FinalReport.tex" 1797047753 14921 0905b84a6e90db6530d8369fe9d2a92d ""
-  "c:/Users/NickNick/Documents/Fall 2026/MATH 510/MATH510_Project/FinalReport.tex" 1797047753 14921 0905b84a6e90db6530d8369fe9d2a92d ""
+  "FinalReport.aux" 1797049092 1973 bd856eed9f681ac46344c31c792452c9 "latex"
+  "FinalReport.bbl" 1797049091 514 6bccbf8efd42e7178f0cf493eb81f0f5 "bibtex FinalReport"
+  "FinalReport.out" 1797049092 2277 171399ff0a6e70580fa0ef96ee9d2aeb "latex"
+  "FinalReport.tex" 1797049088 14939 6a6b1c4795562b4489d585508e08281b ""
+  "c:/Users/NickNick/Documents/Fall 2026/MATH 510/MATH510_Project/FinalReport.tex" 1797049088 14939 6a6b1c4795562b4489d585508e08281b ""
   (generated)
   "FinalReport.aux"
   "FinalReport.dvi"
   "FinalReport.log"
   "FinalReport.out"
   (rewritten before read)
-["ps2pdf"] 0 "FinalReport.ps" "FinalReport.pdf" "FinalReport" 0 -1
-  "FinalReport.ps" 1797047497 563748 cc06f5dccab2bac36d08a632669b7644 "dvips"
+["ps2pdf"] 1797049094.14687 "FinalReport.ps" "FinalReport.pdf" "FinalReport" 1797049094.93442 0
+  "FinalReport.ps" 1797049094 564069 e9dc7a42b9ba796b49329077b6dd2ce7 "dvips"
   (generated)
   "FinalReport.pdf"
   (rewritten before read)
