@@ -1,233 +1,189 @@
-% Application Project Final Report Template
-% Replace bracketed prompts and remove instructional comments before submission.
-\documentclass[11pt]{article}
+% MATH 510 Application Project Final Report
+\documentclass[10pt]{article}
 
-% ---------- Packages ----------
-\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage[letterpaper,margin=0.85in]{geometry}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern}
 \usepackage{microtype}
+\usepackage{amsmath,amssymb,bm}
+\usepackage{booktabs,array}
 \usepackage{graphicx}
-\usepackage{booktabs}
-\usepackage{array}
-\usepackage{amsmath,amssymb}
-\usepackage{siunitx}
-\usepackage{float}
-\usepackage{caption}
-\usepackage{subcaption}
-\usepackage{enumitem}
-\usepackage{hyperref}
 \usepackage{xcolor}
-\usepackage{listings}
+\usepackage{siunitx}
+\usepackage{hyperref}
 \usepackage{fancyhdr}
+\usepackage{enumitem}
 
-% ---------- Report details: fill these in ----------
-\newcommand{\reporttitle}{Numerical Methods for Approximating Eigenvalues of a Tensegrity Structure}
-\newcommand{\authorname}{Bond Headlee}
-\newcommand{\coursename}{MATH 510}
-\newcommand{\instructorname}{Dr. Kevin Miller}
-\newcommand{\submissiondate}{11 December 2026}
-\newcommand{\institution}{Brigham Young University}
-
-% ---------- Formatting ----------
 \hypersetup{
   colorlinks=true,
-  linkcolor=blue!50!black,
-  citecolor=blue!50!black,
-  urlcolor=blue!50!black,
-  pdftitle={\reporttitle},
-  pdfauthor={\authorname}
+  linkcolor=blue!45!black,
+  citecolor=blue!45!black,
+  urlcolor=blue!45!black,
+  pdftitle={Numerical Methods for Approximating Eigenvalues of a Tensegrity Structure},
+  pdfauthor={Bond Headlee}
 }
 \pagestyle{fancy}
 \fancyhf{}
-\lhead{\coursename}
-\rhead{\authorname}
+\lhead{MATH 510}
+\rhead{Bond Headlee}
 \cfoot{\thepage}
-\setlength{\headheight}{14pt}
-\setlength{\parskip}{0.45em}
+\setlength{\headheight}{13pt}
 \setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
 \sisetup{per-mode=symbol}
 
-\lstset{
-  basicstyle=\ttfamily\small,
-  breaklines=true,
-  frame=single,
-  numbers=left,
-  numberstyle=\tiny\color{gray},
-  captionpos=b
-}
+\title{\textbf{Numerical Methods for Approximating Eigenvalues of a Tensegrity Structure}}
+\author{Bond Headlee\\Brigham Young University\\MATH 510 --- Dr. Kevin Miller}
+\date{11 December 2026}
 
 \begin{document}
+\maketitle
+\vspace{-1.5em}
 
-% ---------- Title page ----------
-\begin{titlepage}
-  \centering
-  \vspace*{1.2in}
-  {\Large \institution\par}
-  \vspace{0.8in}
-  {\huge\bfseries \reporttitle\par}
-  \vspace{0.5in}
-  {\Large Final Report\par}
-  \vfill
-  \begin{tabular}{rl}
-    Author: & \authorname \\
-    Course: & \coursename \\
-    Instructor: & \instructorname \\
-    Date: & \submissiondate
-  \end{tabular}
-  \vspace*{0.8in}
-\end{titlepage}
-
-\tableofcontents
-\newpage
-
-% ---------- Abstract ----------
 \begin{abstract}
-% In about 150--250 words, state the application problem, why it matters,
-% what you built/analyzed, the method, the main result, and the main conclusion.
-[Write the abstract here.]
+This project compares scalar Lanczos and block Krylov (block Lanczos) iterations for estimating eigenvalues and multiplicities of a stiffness matrix for a six-bar tensegrity ball. The model has 12 nodes, 6 compression bars, and 24 tensile members. Its \(36\times36\) matrix combines an axial stiffness contribution with a prestress contribution. A dense symmetric eigensolver gives six zero eigenvalues and 30 positive eigenvalues; repeated positive eigenvalues arise from the model's symmetry. With 13 scalar Lanczos steps, the projected problem yields 13 Ritz values and does not resolve multiplicities. A block method with block size 2 and 13 blocks yields 26 Ritz values and captures more repeated spectral values, but its rank tolerance and finite subspace prevent reliable recovery of all multiplicities. The comparison shows that block Krylov methods can reveal repeated eigenspaces more effectively than a single-vector iteration, while the block size, rank detection, and convergence checks must be chosen carefully.
 \end{abstract}
 
 \section{Introduction}
-\subsection{Motivation and application context}
-% Describe the real or practical setting and why the problem is worth solving.
-Tensegrity structures are a class of structures that maintain their shape and stability through a combination of tension and compression elements. These structures are widely used in architecture, engineering, and robotics due to their lightweight nature and ability to distribute loads efficiently. Each tensegrity structure has a unique stiffness matrix determined by geometry and mechanical properties.Understanding the eigenvalues of the stiffness matrix is crucial for analyzing their stability and dynamic behavior. This project aims to explore numerical methods for approximating the eigenvalues of the stiffness matrix of a six-bar tensegrity ball.
+Tensegrity structures use networks of elements in tension and compression to maintain a stable configuration with relatively little material. Their stiffness and dynamic behavior depend on both geometry and member properties \cite{book}. This project studies a six-bar tensegrity ball and asks how well iterative symmetric eigenvalue methods recover the spectrum of its assembled stiffness matrix.
 
-More important than the value of the eigenvalues is the multiplicities of the eigenvalues. Each eigenvalue corresponds to a mode of vibration or deformation of the structure, and the multiplicity indicates how many independent modes share the same frequency. In tensegrity structures, certain eigenvalues may have higher multiplicities due to symmetries in the geometry or specific arrangements of tension and compression elements. Understanding these multiplicities is essential for predicting the behavior of the structure under various loading conditions and for designing structures with desired dynamic properties.
+The eigenvalues identify stiffness levels associated with deformation modes. In a free three-dimensional structure, six zero eigenvalues are expected from the three translations and three rotations of the whole body. Repeated positive eigenvalues can arise from geometric symmetry. Their multiplicities therefore matter: a method that returns one approximation to a repeated eigenvalue may locate the spectral value without identifying the dimension of its eigenspace.
 
-\subsection{Project objective}
-% State what the project set out to accomplish. Make the objective specific.
-Using a six-bar tensegrity ball as a case study, this project aims to develop and implement numerical methods for approximating the eigenvalues and their multiplicities of the stiffness matrix. Specifically, the project will focus on deriving the stiffness matrix from the physical model, implement a Lanczos and Block Lanczos algorithm to compute the eigenvalues, and compare the results with theoretical expectations. 
+The objective is to construct the model matrix and compare scalar Lanczos with a block Krylov iteration on the same symmetric matrix. The report focuses on eigenvalue estimates and multiplicity behavior; it does not analyze eigenvectors, mass-normalized vibration frequencies, or time-dependent response.
 
-\subsection{Scope and report organization}
-% Define what is and is not included, then briefly map the remaining sections.
-\begin{itemize}
-  \item The project focuses on a six-bar tensegrity ball, and the methods developed may not directly apply to other tensegrity structures without modification.
-  \item Only the eigenvalues and their multiplicities of the stiffness matrix are considered; other properties such as eigenvectors or dynamic response are outside the scope of this report.
-\end{itemize}
+\section{Model and Mathematical Background}
+\subsection{Six-bar ball model}
+The model uses 12 node coordinates in millimeters:
+\[
+(\pm55,0,\pm110),\qquad
+(\pm110,\pm55,0),\qquad
+(0,\pm110,\pm55),
+\]
+with the sign combinations given explicitly in the project notebook. Six pairs of nodes form compression bars; 24 additional pairs form tensile members. The resulting member-connectivity matrix is \(C\in\mathbb{R}^{30\times12}\), and the member direction matrix is \(M\in\mathbb{R}^{3\times30}\).
 
-\section{Background and Requirements}
-\subsection{Relevant theory and prior work}
-% Introduce only the theory and prior work needed to understand your decisions.
-Eigenvalues of the stiffness matrix of a tensegrity structure correspond to the modes of vibration or deformation of the structure. For a 3-dimensional tensegrity structure, it is expected to have 6 zero eigenvalues, corresponding to the 6 rigid body motions (3 translations and 3 rotations). The remaining eigenvalues are positive, indicating stable modes of vibration. The multiplicities of the eigenvalues can provide insight into the symmetries and redundancies in the structure.
+The code sets the bar stiffness to \(k_b=\SI{100}{N/mm}\), the cable stiffness to \(k_s=\SI{1}{N/mm}\), and uses \(\frac12 k_s\) for each cable contribution. The prestress coefficients are \(\lambda_i=3\) for bars and \(\gamma_j=2\) for cables; they are treated as \si{N/mm} coefficients so the two terms in the total matrix have consistent units.
 
-Numerical methods for approximating eigenvalues include the Lanczos algorithm and the Block Lanczos algorithm. The Lanczos algorithm is an iterative method that constructs a sequence of orthogonal vectors to approximate the eigenvalues of a large sparse matrix. The Block Lanczos algorithm extends this approach by working with blocks of vectors, which can improve convergence and handle multiple eigenvalues more effectively. However, both of these methods can introduce multiplicities that are not present in the original matrix, especially when the matrix has closely spaced or repeated eigenvalues. These values are known as "ghost" eigenvalues.
+\subsection{Stiffness matrix}
+For member \(e\), let \(m_e\) be its direction vector and \(u_e=m_e/\|m_e\|\). The axial contribution for that member is
+\[
+\phi_e =
+\begin{cases}
+k_b u_eu_e^{T}, & e \text{ is a bar},\\[2pt]
+\tfrac12 k_s u_eu_e^{T}, & e \text{ is a cable}.
+\end{cases}
+\]
+Let \(\Phi=\operatorname{blkdiag}(\phi_1,\ldots,\phi_{30})\). The two assembled contributions are
+\begin{align}
+K_\phi &= (C^T\otimes I_3)\,\Phi\,(C\otimes I_3),\\
+K_\sigma &= (C^T\Sigma C)\otimes I_3,\qquad
+\Sigma=\operatorname{diag}(-3I_6,\,2I_{24}),\\
+K &= K_\phi+K_\sigma\in\mathbb{R}^{36\times36}.
+\end{align}
+Here \(K_\phi\) represents member axial stiffness, while \(K_\sigma\) represents the modeled prestress contribution. The notebook also checks the chosen prestress against the node/member equilibrium relation.
 
-\section{Methods and Project Design}
-\subsection{Overall approach}
-% Explain the plan and the reason this approach fits the application.
-Generate the matrices that define a 6 bar tensegrity ball, then use the Lanczos and Block Lanczos algorithms to approximate the eigenvalues of the stiffness matrix. Compare the results with theoretical expectations and analyze the multiplicities of the eigenvalues.
+The assembled matrix is real symmetric. A dense eigensolve is feasible at this size and serves as a reference spectrum. For larger systems, iterative methods are useful because they approximate eigenvalues using products with the matrix and a lower-dimensional projected problem.
 
-\subsection{System, model, or solution design}
-% Describe components, architecture, governing equations, algorithms,
-% experimental setup, or design choices as appropriate to your project.
-The Lanczos iteration is a version of the Arnoldi iteration that is used to find the eigenvalues of a symmetric matrix. The algorithm constructs a sequence of orthogonal vectors that span a Krylov subspace, which is then used to approximate the eigenvalues of the original matrix. The Block Lanczos algorithm extends this approach by working with blocks of vectors, which can improve convergence and handle multiple eigenvalues more effectively.
+\section{Methods}
+\subsection{Scalar Lanczos}
+Starting from a normalized vector \(q_1\), scalar Lanczos builds an orthonormal Krylov basis. At step \(n\),
+\begin{align}
+v &= Kq_n,\\
+\alpha_n &= q_n^T v,\\
+v &= v-\beta_{n-1}q_{n-1}-\alpha_nq_n,\\
+\beta_n &= \|v\|\\
+q_{n+1}&=v/\beta_n.
+\end{align}
+The code reorthogonalizes \(v_n\) against the basis to reduce loss of orthogonality. After \(m\) steps it forms the symmetric tridiagonal matrix \(T_m\); its eigenvalues are Ritz estimates for eigenvalues of \(K\).
 
-% Lanczos iteration
-\begin{equation}
-  [\Beta_0 = 0, q_0 = 0, b = \text{arbitrary}, q_1 = b/\|b\|]\label{eq:Lanczos}
-\end{equation}
+\subsection{Block Krylov iteration}
+The block method starts with two independent vectors and repeatedly applies \(K\) to the most recent block. Each new block is orthogonalized twice against all previous blocks, and an SVD is used to identify its numerical rank. Concatenating the blocks gives an orthonormal basis \(V\), and the reduced matrix
+\[
+T=V^T K V
+\]
+is diagonalized to obtain Ritz values. This implementation uses full reorthogonalization and an SVD rank threshold, so its projected matrix is formed by Rayleigh--Ritz projection rather than relying only on a three-term block recurrence. Block Lanczos methods are designed to capture more directions associated with repeated eigenvalues than a scalar start can \cite{underwood1975blocklanczos}.
 
-# Block Lanczos iteration
-\begin{equation}
-  []\label{eq:Block_Lanczos}
-\end{equation}
+For reproducibility, the recalculation uses the deterministic scalar start
+\[
+(v_0)_i=\sin(\sqrt{2}\,i)+\cos(\sqrt{3}\,i)
+\]
+and a two-column starting block with columns \(\sin(\sqrt{5}\,i)\) and \(\cos(\sqrt{7}\,i)\), for \(i=1,\ldots,36\). The scalar run uses \(m=13\); the block run uses block size 2 and at most 13 blocks. The dense reference spectrum is computed with a symmetric eigensolver.
 
-\subsection{Materials, data, and tools}
-% Identify materials, equipment, software, datasets, and relevant settings.
-[Document the resources and tools used so the work can be reproduced.]
+\section{Computational Design and Implementation}
+The model and iterations were implemented in Python 3.11.4 with NumPy in a Jupyter notebook. The notebook constructs node coordinates, member vectors, and the incidence matrix; forms \(K_\phi\), \(K_\sigma\), and \(K\); then computes the scalar and block projected spectra. The same matrix \(K=K_\phi+K_\sigma\) is used for both methods and for the dense reference.
 
-\subsection{Procedure}
-% Give the steps in enough detail that another student could follow them.
-\begin{enumerate}[label=\arabic*.]
-  \item [Step 1]
-  \item [Step 2]
-  \item [Step 3]
-\end{enumerate}
+The main comparison metrics are (1) the number of Ritz values returned, (2) proximity of those values to the dense reference spectrum, and (3) how many copies of repeated spectral values appear in the projected problem. Ritz multiplicity is interpreted cautiously: a finite Krylov subspace and numerical rank decisions can create missing or spurious copies.
 
-\subsection{Evaluation plan}
-% Explain how you measured success and why the chosen metrics are appropriate.
-[Define the tests, comparisons, metrics, or acceptance criteria.]
-
-\section{Implementation}
-% Explain how the proposed method/design was actually carried out.
-[Describe fabrication, coding, analysis, integration, troubleshooting, and
-important changes made during implementation.]
-
-% Optional code example. Delete this block if it does not apply.
-\begin{lstlisting}[caption={Example code listing},label={lst:example}]
-[Insert a short code excerpt only if it helps explain the implementation.]
-\end{lstlisting}
+The code and notebook are available at \url{https://github.com/LikeJamesBond/MATH510_Project}. To reproduce the computation, use Python 3.11 or later with NumPy and Jupyter installed, open \texttt{Project.ipynb}, and run all cells from top to bottom.
 
 \section{Results}
-% Present findings clearly before interpreting them. Include units, uncertainty,
-% sample sizes, and relevant conditions where applicable.
+\subsection{Dense reference spectrum}
+The dense eigensolve gives the following eigenvalue clusters, rounded to six decimal places. The six zero eigenvalues correspond to the free-body rigid motions. All other computed eigenvalues are positive.
 
-\subsection{Primary results}
-[Report the main results and refer to the figures/tables below.]
+\begin{center}
+\small
+\begin{tabular}{r r@{\qquad}r r}
+\toprule
+Eigenvalue (\si{N/mm}) & Multiplicity & Eigenvalue (\si{N/mm}) & Multiplicity\\
+\midrule
+0.000000 & 6 & 0.568610 & 3\\
+2.317485 & 3 & 2.500000 & 2\\
+3.500000 & 1 & 7.918193 & 1\\
+8.405973 & 2 & 10.833333 & 3\\
+11.431390 & 3 & 12.503808 & 3\\
+13.510608 & 3 & 202.594027 & 2\\
+202.834765 & 3 & 203.581807 & 1\\
+\bottomrule
+\end{tabular}
+\end{center}
 
-\begin{table}[H]
-  \centering
-  \caption{Example results table. Replace columns and values as needed.}
-  \label{tab:results}
-  \begin{tabular}{l S[table-format=2.2] S[table-format=2.2]}
-    \toprule
-    {Case or condition} & {Metric 1} & {Metric 2} \\
-    \midrule
-    Case A & 0.00 & 0.00 \\
-    Case B & 0.00 & 0.00 \\
-    \bottomrule
-  \end{tabular}
-\end{table}
+\subsection{Lanczos and block results}
+With 13 scalar steps, Lanczos returns 13 Ritz values:
+\[
+\begin{split}
+&0.000071,\ 0.570279,\ 2.334751,\ 3.195594,\ 7.796710,\ 8.360228,\ 10.804342,\\
+&11.372211,\ 12.499468,\ 13.510487,\ 202.594027,\ 202.834765,\ 203.581807.
+\end{split}
+\]
+The iteration identifies several eigenvalue clusters, including the largest eigenvalues, but returns only one Ritz value per represented direction in this 13-dimensional projection. It does not recover the multiplicities in the dense spectrum.
 
-% Put image files in the same folder as this .tex file, or update the path.
-\begin{figure}[H]
-  \centering
-  \fbox{\parbox[c][1.8in][c]{0.78\linewidth}{\centering [Insert figure, plot, or photograph]}}
-  % To include an image, replace the box above with:
-  % \includegraphics[width=0.78\linewidth]{filename}
-  \caption{[Describe what the figure shows. Include conditions or units as needed.]}
-  \label{fig:main-result}
-\end{figure}
-
-\subsection{Comparison with requirements or baseline}
-[Show which requirements were met, how the solution compares with a baseline,
- or how it compares with expected/theoretical results.]
+The block run returns 26 Ritz values from a 26-dimensional projected space. It produces pairs near several repeated eigenvalue clusters and resolves more repeated values than the scalar run. It does not return the full 36-value spectrum, and the saved implementation can produce apparent duplicate counts that depend on the numerical rank threshold. In particular, the block result should not be treated as a multiplicity count without residual and rank-stability checks.
 
 \section{Discussion}
-\subsection{Interpretation}
-% Explain what the results mean for the application and project objective.
-[Interpret the findings; do not merely repeat the Results section.]
+The dense spectrum has six zero modes and 30 positive modes for this idealized, unconstrained model. This is consistent with the six rigid-body motions of a free three-dimensional structure and indicates no additional zero-stiffness mechanism at the precision used in the dense calculation. The very high eigenvalues, near \SI{203}{N/mm}, are separated from the smaller clusters and reflect the much larger bar stiffness used in the model.
 
-\subsection{Limitations and sources of uncertainty}
-% Be specific about assumptions, measurement error, sample size, model limits,
-% or implementation constraints.
-[Discuss the main limitations and their likely effects.]
+The scalar Lanczos result is compact and gives useful estimates of distinct spectral regions, especially near the upper end of the spectrum. A single starting vector is poorly suited to identifying the dimension of a repeated eigenspace: the projected problem is limited by its 13-dimensional basis, and the Ritz values do not encode the full multiplicity pattern.
 
-\subsection{Lessons learned and future work}
-[Identify what you learned and the next steps that would improve or extend the project.]
+The block method uses twice as many starting directions and returns twice as many Ritz values in the same number of block steps. It therefore reveals more of the repeated structure. Its current rank cutoff is very tight, however, and the implementation's apparent repeated Ritz values are sensitive to finite precision and deflation. A better multiplicity study would vary block size and rank tolerance, compute Ritz residuals, and compare the resulting multiplicity counts with the dense reference. For a matrix this small, the dense eigensolve is the reliable reference; the iterative methods illustrate how subspace size and block size affect the approximations.
+
+This study has several limitations. It analyzes a single idealized geometry and fixed stiffness/prestress parameters, without measured material data or uncertainty analysis. It uses a stiffness matrix rather than a mass-normalized dynamic model, so the eigenvalues are stiffness measures and are not themselves vibration frequencies. The project also does not test sensitivity to geometry, stiffness ratios, starting vectors, or stopping criteria. The conclusions therefore apply to this model and parameter choice, not to all tensegrity structures.
 
 \section{Conclusion}
-% Briefly restate the problem and objective, summarize the main outcome,
-% and state the practical takeaway.
-[Write a concise conclusion tied to the project objective.]
+For the six-bar tensegrity ball modeled here, the total \(36\times36\) stiffness matrix has six zero eigenvalues and 30 positive eigenvalues, with several repeated positive clusters. Thirteen scalar Lanczos steps locate important parts of the spectrum but do not determine multiplicities. A block Krylov iteration with block size 2 returns more Ritz values and exposes more of the repeated structure, although rank tolerance and finite-subspace effects prevent reliable recovery of all multiplicities. Increasing the block size, checking residuals, and testing rank thresholds are the next steps for a more dependable multiplicity estimate.
 
-\section*{Acknowledgments}
-[Optional: acknowledge contributions or support. Delete if not needed.]
+\section*{References}
+\bibliographystyle{plain}
+\bibliography{ref.bib}
 
-\begin{thebibliography}{9}
-% Replace these examples with the sources cited in your report.
-\bibitem{source1}
-[Author], ``[Title],'' [Publication or website], [year]. [DOI or URL].
+\clearpage
+\section*{Individual Time Log}
+The completed entries in the time log total 15 hours 23 minutes. The final session, begun on 11 December at 13:01, was still in progress when this draft was prepared. Update its clock-out time and the total before submission; the course requirement is at least 20 hours.
 
-\bibitem{source2}
-[Author], \textit{[Book Title]}, [edition]. [Publisher], [year].
-\end{thebibliography}
-
-\appendix
-\section{Supplementary Material}
-% Optional: detailed derivations, extra plots, drawings, code, raw data summaries,
-% or other material that supports the report but interrupts the main narrative.
-[Add appendix material or remove this section.]
+\begin{center}
+\small
+\begin{tabular}{p{0.17\linewidth}p{0.59\linewidth}r}
+\toprule
+Date & Activity & Completed time\\
+\midrule
+4 Dec. 2026 & Background research & 4 h 36 min\\
+8 Dec. 2026 & Physical model, matrix derivation, and code implementation & 4 h 29 min\\
+9 Dec. 2026 & Computations and slideshow & 4 h 55 min\\
+10 Dec. 2026 & Final report & 57 min\\
+11 Dec. 2026 & Final report, completed session & 26 min\\
+11 Dec. 2026 & Final report, session started at 13:01 & In progress\\
+\midrule
+\multicolumn{2}{r}{Completed total before the open session} & 15 h 23 min\\
+\bottomrule
+\end{tabular}
+\end{center}
 
 \end{document}
