@@ -1,7 +1,7 @@
 date,period,clock_in,clock_out,task
 2026-12-04,Week 1,12:00,14:37,Background research
 2026-12-04,Week 1,14:59,16:58,Background research
-2026-12-08,Week 2,10:56,11:31,Developing Physical Model
+2026-12-08,Week 2,10:46,11:31,Developing Physical Model
 2026-12-08,Week 2,12:50,14:14,Deriving Matrices from Model
 2026-12-08,Week 2,20:26,22:47,Implementing Model in Code
 2026-12-08,Week 2,23:21,23:30,Implementing Model in Code
@@ -9,4 +9,4 @@ date,period,clock_in,clock_out,task
 2026-12-10,Week 2,10:08,11:05,Final Report
 2026-12-11,Week 2,9:34,10:00,Final Report
 2026-12-11,Week 2,13:01,15:45,Final Report
-2026-12-11,Week 2,19:28,20:51,Final Report
+2026-12-11,Week 2,19:28,21:15,Final Report
