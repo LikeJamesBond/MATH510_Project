@@ -148,12 +148,6 @@ INPUT C:\Users\NickNick\AppData\Local\MiKTeX\tex\latex\microtype\mt-cmr.cfg
 INPUT C:\Users\NickNick\AppData\Local\MiKTeX\tex\latex\translations\dicts\translations-basic-dictionary-english.trsl
 INPUT C:\Users\NickNick\AppData\Local\MiKTeX\tex\latex\translations\dicts\translations-basic-dictionary-english.trsl
 INPUT C:\Users\NickNick\AppData\Local\MiKTeX\tex\latex\translations\dicts\translations-basic-dictionary-english.trsl
-INPUT .\FinalReport.out
-INPUT .\FinalReport.out
-INPUT FinalReport.out
-INPUT FinalReport.out
-INPUT .\FinalReport.out
-INPUT .\FinalReport.out
 OUTPUT FinalReport.out
 INPUT C:\Users\NickNick\AppData\Local\MiKTeX\fonts\tfm\public\lm\ec-lmr17.tfm
 INPUT C:\Users\NickNick\AppData\Local\MiKTeX\fonts\tfm\public\lm\ec-lmbx12.tfm
@@ -211,6 +205,7 @@ INPUT C:\Users\NickNick\AppData\Local\MiKTeX\fonts\tfm\public\lm\lmbsy7.tfm
 INPUT C:\Users\NickNick\AppData\Local\MiKTeX\fonts\tfm\public\lm\lmbsy5.tfm
 INPUT C:\Users\NickNick\AppData\Local\MiKTeX\fonts\tfm\public\lm\ec-lmr12.tfm
 INPUT C:\Users\NickNick\AppData\Local\MiKTeX\fonts\tfm\public\lm\ec-lmbx12.tfm
+INPUT C:\Users\NickNick\AppData\Local\MiKTeX\fonts\tfm\public\lm\ec-lmbx10.tfm
 INPUT C:\Users\NickNick\AppData\Local\MiKTeX\fonts\tfm\public\lm\ec-lmbx12.tfm
 INPUT C:\Users\NickNick\AppData\Local\MiKTeX\fonts\tfm\public\lm\rm-lmr10.tfm
 INPUT C:\Users\NickNick\AppData\Local\MiKTeX\fonts\tfm\public\lm\rm-lmr7.tfm
@@ -228,10 +223,9 @@ INPUT C:\Users\NickNick\AppData\Local\MiKTeX\fonts\tfm\public\lm\lmmib10.tfm
 INPUT C:\Users\NickNick\AppData\Local\MiKTeX\fonts\tfm\public\lm\lmmib7.tfm
 INPUT C:\Users\NickNick\AppData\Local\MiKTeX\fonts\tfm\public\lm\lmbsy10.tfm
 INPUT C:\Users\NickNick\AppData\Local\MiKTeX\fonts\tfm\public\lm\lmbsy7.tfm
-OUTPUT FinalReport.dvi
 INPUT C:\Users\NickNick\AppData\Local\MiKTeX\fonts\tfm\public\lm\ec-lmr7.tfm
 INPUT C:\Users\NickNick\AppData\Local\MiKTeX\fonts\tfm\public\lm\ec-lmr5.tfm
-INPUT C:\Users\NickNick\AppData\Local\MiKTeX\fonts\tfm\public\lm\ec-lmbx10.tfm
+OUTPUT FinalReport.dvi
 INPUT C:\Users\NickNick\AppData\Local\MiKTeX\tex\latex\lm\t1lmtt.fd
 INPUT C:\Users\NickNick\AppData\Local\MiKTeX\tex\latex\lm\t1lmtt.fd
 INPUT C:\Users\NickNick\AppData\Local\MiKTeX\tex\latex\lm\t1lmtt.fd
@@ -240,6 +234,3 @@ INPUT .\FinalReport.bbl
 INPUT .\FinalReport.bbl
 INPUT FinalReport.bbl
 INPUT C:\Users\NickNick\AppData\Local\MiKTeX\fonts\tfm\public\lm\ec-lmri10.tfm
-INPUT FinalReport.aux
-INPUT .\FinalReport.out
-INPUT .\FinalReport.out

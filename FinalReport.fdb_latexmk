@@ -1,18 +1,18 @@
 # Fdb version 4
-["bibtex FinalReport"] 1797029130.10133 "FinalReport.aux" "FinalReport.bbl" "FinalReport" 1797029180.39036 0
+["bibtex FinalReport"] 0 "FinalReport.aux" "FinalReport.bbl" "FinalReport" 0 -1
   "./ref.bib" 1797028646 905 5cda03196eaf2b93444b6debd69dff00 ""
   "C:/Users/NickNick/AppData/Local/MiKTeX/bibtex/bst/bibtex/plain.bst" 1291864736 20613 bd3fbfa9f64872b81ac57a0dd2ed855f ""
-  "FinalReport.aux" 1797029178 1792 a4f7b378ceb6c2bcaa138059017cfaee "latex"
+  "FinalReport.aux" 1797047783 1949 5984e7a2758fb5f9fd198b47c2111e61 "latex"
   (generated)
   "FinalReport.bbl"
   "FinalReport.blg"
   (rewritten before read)
-["dvips"] 1797029179.19791 "FinalReport.dvi" "FinalReport.ps" "FinalReport" 1797029180.40164 0
-  "FinalReport.dvi" 1797029178 30204 1e423c3a600d3a06cf33e43c2f366ca3 "latex"
+["dvips"] 0 "FinalReport.dvi" "FinalReport.ps" "FinalReport" 0 -1
+  "FinalReport.dvi" 1797047783 28732 efd0d1942e271bf7508fdf7c3fdec0d0 "latex"
   (generated)
   "FinalReport.ps"
   (rewritten before read)
-["latex"] 1797029177.04124 "c:/Users/NickNick/Documents/Fall 2026/MATH 510/MATH510_Project/FinalReport.tex" "FinalReport.dvi" "FinalReport" 1797029180.391 0
+["latex"] 1797047782.79302 "c:/Users/NickNick/Documents/Fall 2026/MATH 510/MATH510_Project/FinalReport.tex" "FinalReport.dvi" "FinalReport" 1797047784.9687 2
   "C:/Users/NickNick/AppData/Local/MiKTeX/fonts/tfm/jknappen/ec/ecrm1000.tfm" 993062122 3148 7e594c8240c71e432203f65ab5f95a51 ""
   "C:/Users/NickNick/AppData/Local/MiKTeX/fonts/tfm/public/amsfonts/symbols/msam10.tfm" 1233951854 916 f87d7c45f9c908e672703b83b72241a3 ""
   "C:/Users/NickNick/AppData/Local/MiKTeX/fonts/tfm/public/amsfonts/symbols/msam5.tfm" 1233951854 924 9904cf1d39e9767e7a3622f2a125a565 ""
@@ -131,19 +131,18 @@
   "C:/Users/NickNick/AppData/Local/MiKTeX/tex/latex/translations/translations.sty" 1644048522 44247 2188b95d0ee74e31eca4d316263c58a7 ""
   "C:/Users/NickNick/AppData/Local/MiKTeX/tex/latex/url/url.sty" 1388490452 12796 8edb7d69a20b857904dd0ea757c14ec9 ""
   "C:/Users/NickNick/AppData/Local/MiKTeX/tex/latex/xcolor/xcolor.sty" 1729265222 55384 b454dec21c2d9f45ec0b793f0995b992 ""
-  "FinalReport.aux" 1797029178 1792 a4f7b378ceb6c2bcaa138059017cfaee "latex"
-  "FinalReport.bbl" 1797029130 167 6d9b594cb39473d99a54e3aee77e6e5a "bibtex FinalReport"
-  "FinalReport.out" 1797029178 1883 4c43870a615a3efd15c779ab1b38f656 "latex"
-  "FinalReport.tex" 1797029176 13528 91242589c2c3bc06248c2056e431ebce ""
-  "c:/Users/NickNick/Documents/Fall 2026/MATH 510/MATH510_Project/FinalReport.tex" 1797029176 13528 91242589c2c3bc06248c2056e431ebce ""
+  "FinalReport.aux" 1797047783 1949 5984e7a2758fb5f9fd198b47c2111e61 "latex"
+  "FinalReport.bbl" 1797047266 514 6bccbf8efd42e7178f0cf493eb81f0f5 "bibtex FinalReport"
+  "FinalReport.tex" 1797047753 14921 0905b84a6e90db6530d8369fe9d2a92d ""
+  "c:/Users/NickNick/Documents/Fall 2026/MATH 510/MATH510_Project/FinalReport.tex" 1797047753 14921 0905b84a6e90db6530d8369fe9d2a92d ""
   (generated)
   "FinalReport.aux"
   "FinalReport.dvi"
   "FinalReport.log"
   "FinalReport.out"
   (rewritten before read)
-["ps2pdf"] 1797029179.6214 "FinalReport.ps" "FinalReport.pdf" "FinalReport" 1797029180.40208 0
-  "FinalReport.ps" 1797029179 583526 3149f488a637bdbea278eb22d89dcd46 "dvips"
+["ps2pdf"] 0 "FinalReport.ps" "FinalReport.pdf" "FinalReport" 0 -1
+  "FinalReport.ps" 1797047497 563748 cc06f5dccab2bac36d08a632669b7644 "dvips"
   (generated)
   "FinalReport.pdf"
   (rewritten before read)

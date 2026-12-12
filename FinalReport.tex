@@ -1,3 +1,5 @@
+
+               
 % MATH 510 Application Project Final Report
 \documentclass[10pt]{article}
 
@@ -41,7 +43,7 @@
 \vspace{-1.5em}
 
 \begin{abstract}
-This project compares scalar Lanczos and block Krylov (block Lanczos) iterations for estimating eigenvalues and multiplicities of a stiffness matrix for a six-bar tensegrity ball. The model has 12 nodes, 6 compression bars, and 24 tensile members. Its \(36\times36\) matrix combines an axial stiffness contribution with a prestress contribution. A dense symmetric eigensolver gives six zero eigenvalues and 30 positive eigenvalues; repeated positive eigenvalues arise from the model's symmetry. With 13 scalar Lanczos steps, the projected problem yields 13 Ritz values and does not resolve multiplicities. A block method with block size 2 and 13 blocks yields 26 Ritz values and captures more repeated spectral values, but its rank tolerance and finite subspace prevent reliable recovery of all multiplicities. The comparison shows that block Krylov methods can reveal repeated eigenspaces more effectively than a single-vector iteration, while the block size, rank detection, and convergence checks must be chosen carefully.
+This project compares scalar Lanczos and a block Krylov (block Lanczos) iteration for the stiffness matrix of a six-bar tensegrity ball. The \(36 \times 36\) matrix has six zero eigenvalues and 30 positive eigenvalues. The parameter tuning section of the notebook studies iteration counts from 1 to 25. At 18 block steps, the block routine returns all 36 eigenvalues, but its zero-eigenvalue count exceeds the expected multiplicity at larger step counts. The scalar run's printed Ritz spectrum also includes values outside the exact spectrum, indicating that its current implementation needs correction. The parameter sweep therefore illustrates both the benefit of a block start for repeated eigenspaces and the need to verify orthogonality, rank decisions, and Ritz residuals.
 \end{abstract}
 
 \section{Introduction}
@@ -100,16 +102,12 @@ The block method starts with two independent vectors and repeatedly applies \(K\
 \[
 T=V^T K V
 \]
-is diagonalized to obtain Ritz values. This implementation uses full reorthogonalization and an SVD rank threshold, so its projected matrix is formed by Rayleigh--Ritz projection rather than relying only on a three-term block recurrence. Block Lanczos methods are designed to capture more directions associated with repeated eigenvalues than a scalar start can \cite{underwood1975blocklanczos}.
+is diagonalized to obtain Ritz values. This implementation uses full reorthogonalization and an SVD rank threshold, so its projected matrix is formed by Rayleigh--Ritz projection rather than relying only on a three-term block recurrence. Block Lanczos methods are designed to capture more directions associated with repeated eigenvalues than a scalar start can \cite{underwood1975}.
 
-For reproducibility, the recalculation uses the deterministic scalar start
-\[
-(v_0)_i=\sin(\sqrt{2}\,i)+\cos(\sqrt{3}\,i)
-\]
-and a two-column starting block with columns \(\sin(\sqrt{5}\,i)\) and \(\cos(\sqrt{7}\,i)\), for \(i=1,\ldots,36\). The scalar run uses \(m=13\); the block run uses block size 2 and at most 13 blocks. The dense reference spectrum is computed with a symmetric eigensolver.
+For reproducibility, the scalar run uses NumPy's \texttt{default\_rng(0)} to generate its starting vector. The block run uses a two-column starting matrix whose columns are \(\sin(\sqrt{5}\,i)\) and \(\cos(\sqrt{7}\,i)\), for \(i=1,\ldots,36\). The single comparison uses 18 scalar steps and 18 block steps, with block size 2. A separate parameter sweep varies the step count from 1 through 25. The dense reference spectrum is computed with a symmetric eigensolver.
 
 \section{Computational Design and Implementation}
-The model and iterations were implemented in Python 3.11.4 with NumPy in a Jupyter notebook. The notebook constructs node coordinates, member vectors, and the incidence matrix; forms \(K_\phi\), \(K_\sigma\), and \(K\); then computes the scalar and block projected spectra. The same matrix \(K=K_\phi+K_\sigma\) is used for both methods and for the dense reference.
+The model and iterations were implemented in Python 3.13.14 with NumPy in a Jupyter notebook. The notebook constructs node coordinates, member vectors, and the incidence matrix; forms \(K_\phi\), \(K_\sigma\), and \(K\); then computes the scalar and block projected spectra. The same matrix \(K=K_\phi+K_\sigma\) is used for both methods and for the dense reference.
 
 The main comparison metrics are (1) the number of Ritz values returned, (2) proximity of those values to the dense reference spectrum, and (3) how many copies of repeated spectral values appear in the projected problem. Ritz multiplicity is interpreted cautiously: a finite Krylov subspace and numerical rank decisions can create missing or spurious copies.
 
@@ -136,37 +134,65 @@ Eigenvalue (\si{N/mm}) & Multiplicity & Eigenvalue (\si{N/mm}) & Multiplicity\\
 \end{tabular}
 \end{center}
 
-\subsection{Lanczos and block results}
-With 13 scalar steps, Lanczos returns 13 Ritz values:
+\subsection{Lanczos and block results at 18 steps}
+The notebook's scalar run uses \(m=18\) and prints
 \[
 \begin{split}
-&0.000071,\ 0.570279,\ 2.334751,\ 3.195594,\ 7.796710,\ 8.360228,\ 10.804342,\\
-&11.372211,\ 12.499468,\ 13.510487,\ 202.594027,\ 202.834765,\ 203.581807.
+&-964.28,\ -0.00,\ 0.57,\ 2.32,\ 2.50,\ 3.50,\ 7.92,\ 8.41,\ 10.83,\\
+&11.43,\ 12.50,\ 13.51,\ 193.23,\ 202.59,\ 202.60,\ 202.83,\ 203.58,\ 1341.43.
 \end{split}
 \]
-The iteration identifies several eigenvalue clusters, including the largest eigenvalues, but returns only one Ritz value per represented direction in this 13-dimensional projection. It does not recover the multiplicities in the dense spectrum.
+The exact matrix spectrum lies between approximately \(0\) and \(203.58\ \si{N/mm}\). Therefore, the printed Ritz values \(-964.28\) and \(1341.43\) are not trustworthy approximations. Ritz values from an orthonormal Rayleigh--Ritz projection of a symmetric matrix should lie within its spectral interval. The out-of-range values indicate that the scalar iteration's computed basis or projected tridiagonal matrix is not behaving as intended. The rest of the printed list should also be treated as provisional until the scalar code is corrected and rerun.
 
-The block run returns 26 Ritz values from a 26-dimensional projected space. It produces pairs near several repeated eigenvalue clusters and resolves more repeated values than the scalar run. It does not return the full 36-value spectrum, and the saved implementation can produce apparent duplicate counts that depend on the numerical rank threshold. In particular, the block result should not be treated as a multiplicity count without residual and rank-stability checks.
+At 18 block steps, the block routine returns 36 values, which agree with the dense reference spectrum to the notebook's displayed precision. With block size 2, 18 blocks provide up to 36 basis directions, equal to the full matrix dimension. Thus this run has reached a full-dimensional projection; it demonstrates agreement with the reference, but not a reduced-subspace speed or storage advantage.
+
+\subsection{Parameter tuning: approximate zero-eigenvalue count}
+The notebook counts Ritz values satisfying \(|\theta|\leq \tau\), where
+\[
+\tau=10^{-8}\max\!\left(1,\max_i|\lambda_i(K)|\right)=2.04\times10^{-6}.
+\]
+The dense reference has six zero eigenvalues. The counts shown by the sweep are:
+
+\begin{center}
+\small
+\begin{tabular}{r r r@{\qquad}r r r}
+\toprule
+Steps \(m\) & Lanczos & Block & Steps \(m\) & Lanczos & Block\\
+\midrule
+1--11 & 0 & 0 & 18 & 1 & 6\\
+12 & 0 & 1 & 19 & 1 & 8\\
+13 & 1 & 2 & 20 & 1 & 10\\
+14 & 1 & 2 & 21 & 1 & 12\\
+15 & 1 & 2 & 22 & 1 & 14\\
+16 & 1 & 3 & 23 & 1 & 16\\
+17 & 1 & 4 & 24 & 1 & 18\\
+ & & & 25 & 1 & 20\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The scalar count rises to one at \(m=13\) and remains there, consistent with a single starting vector capturing at most one direction from the six-dimensional nullspace. The block count reaches the expected six at \(m=18\), then increases to 20 by \(m=25\). Counts above six are false positives: the exact nullity cannot exceed six, and a Krylov projection in a 36-dimensional space cannot keep adding independent directions after it spans the full space. The rise indicates loss of numerical rank or orthogonality in the block routine at larger block counts. The study therefore identifies \(m=18\) as the first plotted setting matching the reference nullity, while showing that the current implementation cannot use the count alone as a stable stopping rule.
 
 \section{Discussion}
 The dense spectrum has six zero modes and 30 positive modes for this idealized, unconstrained model. This is consistent with the six rigid-body motions of a free three-dimensional structure and indicates no additional zero-stiffness mechanism at the precision used in the dense calculation. The very high eigenvalues, near \SI{203}{N/mm}, are separated from the smaller clusters and reflect the much larger bar stiffness used in the model.
 
-The scalar Lanczos result is compact and gives useful estimates of distinct spectral regions, especially near the upper end of the spectrum. A single starting vector is poorly suited to identifying the dimension of a repeated eigenspace: the projected problem is limited by its 13-dimensional basis, and the Ritz values do not encode the full multiplicity pattern.
+The scalar parameter sweep detects only one approximate zero eigenvalue, not the full six-dimensional nullspace. Its 18-step Ritz list contains values far outside the exact spectrum, so the current scalar results cannot support a reliable eigenvalue-accuracy comparison. The recurrence and reorthogonalization should be corrected or independently checked before interpreting those Ritz values.
 
-The block method uses twice as many starting directions and returns twice as many Ritz values in the same number of block steps. It therefore reveals more of the repeated structure. Its current rank cutoff is very tight, however, and the implementation's apparent repeated Ritz values are sensitive to finite precision and deflation. A better multiplicity study would vary block size and rank tolerance, compute Ritz residuals, and compare the resulting multiplicity counts with the dense reference. For a matrix this small, the dense eigensolve is the reliable reference; the iterative methods illustrate how subspace size and block size affect the approximations.
+The block sweep reaches the expected zero count at 18 blocks and the 18-block spectrum agrees with the dense reference. However, 18 blocks of size 2 fill the 36-dimensional space, so this is effectively a full projection. Counts above six for 19--25 blocks are numerical artifacts caused by a failure to maintain a valid independent basis. A robust study should stop once the basis reaches dimension 36, use a rank threshold appropriate to the scale of the residual block, and monitor orthogonality and Ritz residuals. For this small matrix, the dense solve remains the dependable reference; the current tuning study is most useful as a diagnostic of how the two implementations behave.
 
 This study has several limitations. It analyzes a single idealized geometry and fixed stiffness/prestress parameters, without measured material data or uncertainty analysis. It uses a stiffness matrix rather than a mass-normalized dynamic model, so the eigenvalues are stiffness measures and are not themselves vibration frequencies. The project also does not test sensitivity to geometry, stiffness ratios, starting vectors, or stopping criteria. The conclusions therefore apply to this model and parameter choice, not to all tensegrity structures.
 
 \section{Conclusion}
-For the six-bar tensegrity ball modeled here, the total \(36\times36\) stiffness matrix has six zero eigenvalues and 30 positive eigenvalues, with several repeated positive clusters. Thirteen scalar Lanczos steps locate important parts of the spectrum but do not determine multiplicities. A block Krylov iteration with block size 2 returns more Ritz values and exposes more of the repeated structure, although rank tolerance and finite-subspace effects prevent reliable recovery of all multiplicities. Increasing the block size, checking residuals, and testing rank thresholds are the next steps for a more dependable multiplicity estimate.
+For the modeled six-bar tensegrity ball, the total stiffness matrix has six zero eigenvalues and 30 positive eigenvalues. The block method reproduces the spectrum when its 36-dimensional basis spans the matrix, and the tuning sweep shows that it reaches the expected nullity at 18 blocks before overcounting zero Ritz values. The scalar run reports impossible out-of-range Ritz values and should not be treated as validated. The main next step is to correct and rerun the scalar implementation, then repeat the parameter study with explicit basis-dimension, orthogonality, and residual checks.
 
-\section*{References}
+% \section*{References}
 \bibliographystyle{plain}
-\bibliography{ref.bib}
+\bibliography{ref}
 
 \clearpage
 \section*{Individual Time Log}
-The completed entries in the time log total 15 hours 23 minutes. The final session, begun on 11 December at 13:01, was still in progress when this draft was prepared. Update its clock-out time and the total before submission; the course requirement is at least 20 hours.
+
+Completed entries total 18 hours 7 minutes. The final entry, beginning 11 December at 19:28, has no clock-out time recorded.
 
 \begin{center}
 \small
@@ -178,12 +204,15 @@ Date & Activity & Completed time\\
 8 Dec. 2026 & Physical model, matrix derivation, and code implementation & 4 h 29 min\\
 9 Dec. 2026 & Computations and slideshow & 4 h 55 min\\
 10 Dec. 2026 & Final report & 57 min\\
-11 Dec. 2026 & Final report, completed session & 26 min\\
-11 Dec. 2026 & Final report, session started at 13:01 & In progress\\
+11 Dec. 2026 & Final report & 26 min\\
+11 Dec. 2026 & Final report & 2 h 44 min\\
+11 Dec. 2026 & Final report, session started at 19:28 & In progress\\
 \midrule
-\multicolumn{2}{r}{Completed total before the open session} & 15 h 23 min\\
+\multicolumn{2}{r}{Completed total} & 18 h 7 min\\
 \bottomrule
 \end{tabular}
 \end{center}
 
-\end{document}
+
+
+

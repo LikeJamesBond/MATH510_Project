@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (MiKTeX 26.5) (preloaded format=latex 2026.6.15)  11 DEC 2026 15:46
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (MiKTeX 26.5) (preloaded format=latex 2026.6.15)  11 DEC 2026 20:56
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -410,9 +410,9 @@ Package: enumitem 2025/02/06 v3.11 Customized lists
 \enit@count@id=\count333
 \enitdp@description=\count334
 )
-Package hyperref Info: Option `colorlinks' set `true' on input line 24.
-Package translations Info: No language package found. I am going to use `english' as default language. on input line 39.
-LaTeX Font Info:    Trying to load font information for T1+lmr on input line 39.
+Package hyperref Info: Option `colorlinks' set `true' on input line 26.
+Package translations Info: No language package found. I am going to use `english' as default language. on input line 41.
+LaTeX Font Info:    Trying to load font information for T1+lmr on input line 41.
  (C:\Users\NickNick\AppData\Local\MiKTeX\tex/latex/lm\t1lmr.fd
 File: t1lmr.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 ) (C:\Users\NickNick\AppData\Local\MiKTeX\tex/latex/l3backend\l3backend-dvips.def
@@ -425,24 +425,24 @@ File: l3backend-dvips.def 2026-02-18 L3 backend support: dvips
 ) (FinalReport.aux)
 \openout1 = `FinalReport.aux'.
 
-LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 39.
-LaTeX Font Info:    ... okay on input line 39.
-LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 39.
-LaTeX Font Info:    ... okay on input line 39.
-LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 39.
-LaTeX Font Info:    ... okay on input line 39.
-LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 39.
-LaTeX Font Info:    ... okay on input line 39.
-LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 39.
-LaTeX Font Info:    ... okay on input line 39.
-LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 39.
-LaTeX Font Info:    ... okay on input line 39.
-LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 39.
-LaTeX Font Info:    ... okay on input line 39.
-LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 39.
-LaTeX Font Info:    ... okay on input line 39.
-LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 39.
-LaTeX Font Info:    ... okay on input line 39.
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 41.
+LaTeX Font Info:    ... okay on input line 41.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 41.
+LaTeX Font Info:    ... okay on input line 41.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 41.
+LaTeX Font Info:    ... okay on input line 41.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 41.
+LaTeX Font Info:    ... okay on input line 41.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 41.
+LaTeX Font Info:    ... okay on input line 41.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 41.
+LaTeX Font Info:    ... okay on input line 41.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 41.
+LaTeX Font Info:    ... okay on input line 41.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 41.
+LaTeX Font Info:    ... okay on input line 41.
+LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 41.
+LaTeX Font Info:    ... okay on input line 41.
 
 *geometry* driver: auto-detecting
 *geometry* detected driver: dvips
@@ -478,13 +478,13 @@ LaTeX Font Info:    ... okay on input line 39.
 * \@reversemarginfalse
 * (1in=72.27pt=25.4mm, 1cm=28.453pt)
 
-LaTeX Info: Redefining \microtypecontext on input line 39.
-Package microtype Info: Applying patch `item' on input line 39.
-Package microtype Info: Applying patch `toc' on input line 39.
-Package microtype Info: Applying patch `eqnum' on input line 39.
-Package microtype Info: Applying patch `footnote' on input line 39.
-Package microtype Info: Applying patch `verbatim' on input line 39.
-LaTeX Info: Redefining \microtypesetup on input line 39.
+LaTeX Info: Redefining \microtypecontext on input line 41.
+Package microtype Info: Applying patch `item' on input line 41.
+Package microtype Info: Applying patch `toc' on input line 41.
+Package microtype Info: Applying patch `eqnum' on input line 41.
+Package microtype Info: Applying patch `footnote' on input line 41.
+Package microtype Info: Applying patch `verbatim' on input line 41.
+LaTeX Info: Redefining \microtypesetup on input line 41.
 Package microtype Info: Generating DVI output.
 Package microtype Info: Character protrusion enabled (level 2).
 Package microtype Info: Using default protrusion set `alltext'.
@@ -497,86 +497,83 @@ File: mt-cmr.cfg 2013/05/19 v2.2 microtype config. file: Computer Modern Roman (
 ) (C:\Users\NickNick\AppData\Local\MiKTeX\tex/latex/translations/dicts\translations-basic-dictionary-english.trsl
 File: translations-basic-dictionary-english.trsl (english translation file `translations-basic-dictionary')
 )
-Package translations Info: loading dictionary `translations-basic-dictionary' for `english'. on input line 39.
-Package hyperref Info: Link coloring ON on input line 39.
- (FinalReport.out) (FinalReport.out)
+Package translations Info: loading dictionary `translations-basic-dictionary' for `english'. on input line 41.
+Package hyperref Info: Link coloring ON on input line 41.
 \@outlinefile=\write3
 \openout3 = `FinalReport.out'.
 
-LaTeX Font Info:    Trying to load font information for OT1+lmr on input line 44.
- (C:\Users\NickNick\AppData\Local\MiKTeX\tex/latex/lm\ot1lmr.fd
+
+
+Package hyperref Warning: Rerun to get /PageLabels entry.
+
+LaTeX Font Info:    Trying to load font information for OT1+lmr on input line 46.
+(C:\Users\NickNick\AppData\Local\MiKTeX\tex/latex/lm\ot1lmr.fd
 File: ot1lmr.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
-LaTeX Font Info:    Trying to load font information for OML+lmm on input line 44.
+LaTeX Font Info:    Trying to load font information for OML+lmm on input line 46.
  (C:\Users\NickNick\AppData\Local\MiKTeX\tex/latex/lm\omllmm.fd
 File: omllmm.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
-LaTeX Font Info:    Trying to load font information for OMS+lmsy on input line 44.
+LaTeX Font Info:    Trying to load font information for OMS+lmsy on input line 46.
  (C:\Users\NickNick\AppData\Local\MiKTeX\tex/latex/lm\omslmsy.fd
 File: omslmsy.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
-LaTeX Font Info:    Trying to load font information for OMX+lmex on input line 44.
+LaTeX Font Info:    Trying to load font information for OMX+lmex on input line 46.
  (C:\Users\NickNick\AppData\Local\MiKTeX\tex/latex/lm\omxlmex.fd
 File: omxlmex.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <9> on input line 44.
+(Font)              <9> on input line 46.
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <6> on input line 44.
+(Font)              <6> on input line 46.
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <5> on input line 44.
-LaTeX Font Info:    Trying to load font information for U+msa on input line 44.
+(Font)              <5> on input line 46.
+LaTeX Font Info:    Trying to load font information for U+msa on input line 46.
  (C:\Users\NickNick\AppData\Local\MiKTeX\tex/latex/amsfonts\umsa.fd
 File: umsa.fd 2013/01/14 v3.01 AMS symbols A
 ) (C:\Users\NickNick\AppData\Local\MiKTeX\tex/latex/microtype\mt-msa.cfg
 File: mt-msa.cfg 2006/02/04 v1.1 microtype config. file: AMS symbols (a) (RS)
 )
-LaTeX Font Info:    Trying to load font information for U+msb on input line 44.
+LaTeX Font Info:    Trying to load font information for U+msb on input line 46.
  (C:\Users\NickNick\AppData\Local\MiKTeX\tex/latex/amsfonts\umsb.fd
 File: umsb.fd 2013/01/14 v3.01 AMS symbols B
 ) (C:\Users\NickNick\AppData\Local\MiKTeX\tex/latex/microtype\mt-msb.cfg
 File: mt-msb.cfg 2005/06/01 v1.0 microtype config. file: AMS symbols (b) (RS)
 )
+
+LaTeX Warning: Citation `book' on page 1 undefined on input line 50.
+
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <10> on input line 57.
+(Font)              <10> on input line 59.
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <7> on input line 57.
- [1
+(Font)              <7> on input line 59.
+[1
 
 ]
 
-LaTeX Warning: Citation `underwood1975blocklanczos' on page 2 undefined on input line 103.
+LaTeX Warning: Citation `underwood1975' on page 2 undefined on input line 105.
 
-[2]
-LaTeX Font Info:    Trying to load font information for T1+lmtt on input line 116.
- (C:\Users\NickNick\AppData\Local\MiKTeX\tex/latex/lm\t1lmtt.fd
+LaTeX Font Info:    Trying to load font information for T1+lmtt on input line 107.
+(C:\Users\NickNick\AppData\Local\MiKTeX\tex/latex/lm\t1lmtt.fd
 File: t1lmtt.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
 Package microtype Info: Loading generic protrusion settings for font family
 (microtype)             `lmtt' (encoding: T1).
 (microtype)             For optimal results, create family-specific settings.
 (microtype)             See the microtype manual for details.
- [3] (FinalReport.bbl) [4] [5
+ [2] [3] (FinalReport.bbl [4]) [5])
+! Emergency stop.
+<*> ...6/MATH 510/MATH510_Project/FinalReport.tex"
+                                                  
+*** (job aborted, no legal \end found)
 
-] (FinalReport.aux)
- ***********
-LaTeX2e <2026-06-01>
-L3 programming layer <2026-05-26>
- ***********
-
-
-LaTeX Warning: There were undefined references.
-
-Package rerunfilecheck Info: File `FinalReport.out' has not changed.
-(rerunfilecheck)             Checksum: 4C43870A615A3EFD15C779AB1B38F656;1883.
- ) 
+ 
 Here is how much of TeX's memory you used:
- 17510 strings out of 467510
- 340492 string characters out of 5411695
- 785161 words of memory out of 5000000
- 46538 multiletter control sequences out of 15000+600000
+ 17486 strings out of 467510
+ 339944 string characters out of 5411695
+ 780648 words of memory out of 5000000
+ 46520 multiletter control sequences out of 15000+600000
  707290 words of font info for 96 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 74i,15n,80p,1240b,1042s stack positions out of 10000i,1000n,20000p,200000b,200000s
-
-Output written on FinalReport.dvi (5 pages, 30204 bytes).
+ 74i,15n,80p,1073b,1152s stack positions out of 10000i,1000n,20000p,200000b,200000s
+Output written on FinalReport.dvi (5 pages, 28732 bytes).
