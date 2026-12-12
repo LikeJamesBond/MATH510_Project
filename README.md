@@ -6,31 +6,33 @@ This project uses scalar Lanczos and block Lanczos methods to approximate eigenv
 
 ## Model
 
-The model contains 12 nodes in three dimensions, connected by six compression bars and 24 tensile members. Its stiffness matrix is \(K=K_\phi+K_\sigma\), with dimensions \(36\times36\).
+The model contains 12 nodes in three dimensions, connected by six compression bars and 24 tensile members. Its stiffness matrix is $K=K_\phi+K_\sigma$, with dimensions $36\times36$.
 
 The notebook uses:
 
-- Bar stiffness \(k_b=100\ \mathrm{N/mm}\)
-- Cable stiffness \(k_s=1\ \mathrm{N/mm}\), with a factor of \(1/2\) in each cable stiffness contribution
-- Bar prestress coefficients \(\lambda_i=3\) and cable prestress coefficients \(\gamma_j=2\)
+- Bar stiffness: $k_b=100\ \mathrm{N/mm}$
+- Cable stiffness: $k_s=1\ \mathrm{N/mm}$, with a factor of $1/2$ in each cable stiffness contribution
+- Bar prestress coefficients: $\lambda_i=3$
+- Cable prestress coefficients: $\gamma_j=2$
 
 The dense reference spectrum has six zero eigenvalues, corresponding to the rigid-body motions of a free three-dimensional structure, and 30 positive eigenvalues.
 
 ## Notebook contents
 
-Run \`Project.ipynb\` from top to bottom. It:
+Run **Project.ipynb** from top to bottom. It:
 
 1. Defines the node coordinates, member connectivity, and prestress coefficients.
-2. Assembles \(K_\phi\), \(K_\sigma\), and \(K\), and checks equilibrium.
+2. Assembles $K_\phi$, $K_\sigma$, and $K$, and checks equilibrium.
 3. Computes a dense reference spectrum.
 4. Compares scalar Lanczos and block Lanczos approximations.
 5. Varies the iteration or block count from 1 to 25 and tracks approximate zero eigenvalues.
-6. Varies the block size from 1 to 10, choosing \(\lceil36/b\rceil\) requested blocks for block size \(b\).
+6. Varies the block size from 1 to 10, choosing $\lceil36/b\rceil$ requested blocks for block size $b$.
 
-The block-size sweep uses a seeded random starting matrix (\`default_rng(123)\`) and counts Ritz values within the notebook's near-zero tolerance,
-\[
+The block-size sweep uses a seeded random starting matrix (NumPy default_rng with seed 123) and counts Ritz values within the notebook's near-zero tolerance:
+
+$$
 \tau=10^{-8}\max\left(1,\max_i|\lambda_i(K)|\right).
-\]
+$$
 
 ## Requirements
 
@@ -38,17 +40,13 @@ Use Python 3.11 or later with NumPy, Matplotlib, and Jupyter Notebook or Jupyter
 
 Install the packages with:
 
-\`\`\`bash
-python -m pip install numpy matplotlib notebook
-\`\`\`
+    python -m pip install numpy matplotlib notebook
 
-Then open and run the notebook:
+Open the notebook with:
 
-\`\`\`bash
-jupyter notebook Project.ipynb
-\`\`\`
+    jupyter notebook Project.ipynb
 
-Alternatively, open \`Project.ipynb\` in JupyterLab or VS Code and select **Run All**.
+Alternatively, open **Project.ipynb** in JupyterLab or VS Code and select **Run All**.
 
 ## Reading the results
 
@@ -60,7 +58,5 @@ The saved scalar Lanczos run includes Ritz values outside the dense spectrum's i
 
 ## Project files
 
-- \`Project.ipynb\` — model construction, numerical methods, and parameter studies
-- \`FinalReport.tex\` — written report source
-- \`ref.bib\` — bibliography for the report
-- \`time_log.csv\` — project time log
+- **Project.ipynb** - model construction, numerical methods, and parameter studies
+
